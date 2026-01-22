@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Smart Diary Elite Edition</title>
+    <title>Smart Diary Elite 7.0</title>
     <style>
         :root {
             --bg: #0d1117; --card: #161b22; --text: #c9d1d9;
@@ -11,7 +11,7 @@
             --trans: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
-        /* --- КОЛЕКЦІЯ ТЕМ --- */
+        /* --- БЛОК ТЕМ (CSS класи) --- */
         body.light-theme { --bg: #f6f8fa; --card: #ffffff; --text: #24292f; --accent: #0969da; --border: #d0d7de; }
         body.space-theme { --bg: #050505; --card: #11111b; --text: #e0e0e0; --accent: #7aa2f7; --border: #292e42; }
         body.cyber-theme { --bg: #0b0214; --card: #1a0430; --text: #00fff2; --accent: #ff00ff; --border: #ff00ff; }
@@ -22,7 +22,7 @@
         body.gold-theme { --bg: #0c0c0c; --card: #1a1a1a; --text: #f1c40f; --accent: #d4af37; --border: #333333; }
         body.lavender-theme { --bg: #f3f0ff; --card: #ffffff; --text: #5a4da3; --accent: #8e7cc3; --border: #d9d4f0; }
 
-        body { font-family: 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); margin: 0; transition: var(--trans); overflow-x: hidden; }
+        body { font-family: 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); margin: 0; transition: var(--trans); overflow-x: hidden; }
         .top-bar { position: fixed; top: 0; width: 100%; height: 65px; background: rgba(22, 27, 34, 0.8); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); display: flex; align-items: center; padding: 0 25px; z-index: 1000; box-sizing: border-box; }
         .sidebar { position: fixed; left: -300px; top: 0; width: 280px; height: 100%; background: var(--card); border-right: 1px solid var(--border); transition: 0.4s cubic-bezier(0.77, 0, 0.175, 1); z-index: 1100; padding-top: 20px; box-shadow: 10px 0 30px rgba(0,0,0,0.5); }
         .sidebar.open { left: 0; }
@@ -32,22 +32,29 @@
         .card { background: var(--card); border-radius: 16px; border: 1px solid var(--border); margin-bottom: 25px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.2); animation: slideUp 0.6s ease-out forwards; opacity: 0; }
         @keyframes slideUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
         .card-header { background: rgba(128,128,128,0.03); padding: 15px 20px; font-weight: 600; color: var(--accent); border-bottom: 1px solid var(--border); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; }
+        
         input, select { width: 100%; padding: 14px; margin: 10px 0; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); color: var(--text); box-sizing: border-box; outline: none; transition: var(--trans); }
         button { width: 100%; padding: 14px; border-radius: 10px; background: var(--accent); border: none; color: white; font-weight: bold; cursor: pointer; margin: 8px 0; transition: var(--trans); }
         button:hover { filter: brightness(1.1); transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
+
+        /* Стильні iOS перемикачі */
         .switch { position: relative; display: inline-block; width: 46px; height: 24px; }
         .switch input { opacity: 0; width: 0; height: 0; }
         .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #30363d; transition: .4s; border-radius: 24px; }
         .slider:before { position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px; background-color: white; transition: .4s; border-radius: 50%; }
         input:checked + .slider { background-color: var(--success); }
         input:checked + .slider:before { transform: translateX(22px); }
+
         .row { display: flex; justify-content: space-between; padding: 14px 20px; border-bottom: 1px solid var(--border); align-items: center; transition: var(--trans); }
         .progress-bar { width: 100%; background: var(--border); height: 12px; border-radius: 20px; margin: 15px 0; overflow: hidden; }
         .progress-fill { height: 100%; background: linear-gradient(90deg, var(--success), #2ea043); width: 0%; transition: 1.5s cubic-bezier(0.22, 1, 0.36, 1); }
+        
         .anim-active .progress-fill { animation: shimmer 2s infinite linear; background-size: 200% 100%; background-image: linear-gradient(90deg, var(--success), #3fb950, var(--success)); }
         @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+        
         .blur-active .grade-val { filter: blur(8px); background: rgba(128,128,128,0.1); padding: 2px 8px; border-radius: 4px; }
         .blur-active .grade-val:hover { filter: blur(0); }
+
         .hidden { display: none !important; }
         .overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); display: none; z-index: 1050; }
         .overlay.show { display: block; }
@@ -59,7 +66,7 @@
 <div class="overlay" id="overlay" onclick="closeMenu()"></div>
 <div class="top-bar">
     <div style="cursor:pointer; font-size:24px; padding: 10px;" onclick="openMenu()">☰</div>
-    <div style="margin-left:10px; font-weight:bold; letter-spacing: 1px;">🚀 SMART DIARY PRO</div>
+    <div style="margin-left:10px; font-weight:bold; letter-spacing: 1px;">🚀 SMART DIARY ELITE</div>
 </div>
 
 <nav class="sidebar" id="sidebar">
@@ -73,30 +80,30 @@
 
 <div class="container" id="main-content">
     <div id="login-page" class="card" style="padding:40px; text-align:center; opacity: 1;">
-        <h1>🪐</h1><h2>Вхід</h2>
-        <input type="text" id="login-input" placeholder="Логін">
+        <h1>🪐</h1><h2>Вхід в систему</h2>
+        <input type="text" id="login-input" placeholder="Логін учня або вчителя">
         <button onclick="handleLogin()">Увійти</button>
     </div>
 
     <div id="teacher-page" class="hidden">
-        <h3>👨‍🏫 Адмін</h3>
+        <h3 style="margin-bottom: 20px;">👨‍🏫 Кабінет викладача</h3>
         <input type="text" id="t-student" placeholder="Логін учня">
-        <div class="card"><div class="card-header">Поточна</div><div style="padding:20px"><select id="t-day"><option>Пн</option><option>Вт</option><option>Ср</option><option>Чт</option><option>Пт</option></select><select id="t-sub"><option>📐 Математика</option><option>🖋️ Укр. мова</option><option>🇬🇧 Англійська</option><option>🎨 Малювання</option><option>💻 Інформатика</option></select><input type="number" id="t-grade" placeholder="Бал"><button onclick="saveGrade()" style="background:var(--success)">Зберегти</button></div></div>
-        <div class="card"><div class="card-header">Семестр</div><div style="padding:20px"><select id="ts-sub"><option>📐 Математика</option><option>🖋️ Укр. мова</option><option>🇬🇧 Англійська</option><option>🎨 Малювання</option><option>💻 Інформатика</option></select><input type="number" id="ts-grade" placeholder="Бал"><button onclick="saveSem()" style="background:#f1c40f; color:black">Виставити</button></div></div>
-        <button style="background:#e67e22" onclick="globalClearDiary()">🗑 Скинути Розклад</button>
+        <div class="card"><div class="card-header">Виставити оцінку</div><div style="padding:20px"><select id="t-day"><option>Пн</option><option>Вт</option><option>Ср</option><option>Чт</option><option>Пт</option></select><select id="t-sub"><option>📐 Математика</option><option>🖋️ Укр. мова</option><option>🇬🇧 Англійська</option><option>🎨 Малювання</option><option>💻 Інформатика</option></select><input type="number" id="t-grade" placeholder="Бал"><button onclick="saveGrade()" style="background:var(--success)">Зберегти</button></div></div>
+        <div class="card"><div class="card-header">Підсумкова (Семестр)</div><div style="padding:20px"><select id="ts-sub"><option>📐 Математика</option><option>🖋️ Укр. мова</option><option>🇬🇧 Англійська</option><option>🎨 Малювання</option><option>💻 Інформатика</option></select><input type="number" id="ts-grade" placeholder="Бал"><button onclick="saveSem()" style="background:#f1c40f; color:black">Виставити в табель</button></div></div>
+        <button style="background:#e67e22" onclick="globalClearDiary()">🗑 Скинути Розклад Всім</button>
         <button style="background:var(--danger)" onclick="globalClearAll()">💣 Скинути ВСЕ</button>
     </div>
 
     <div id="student-container" class="hidden">
         <div id="diary" class="page"><h3>📅 Розклад</h3><div id="diary-list"></div></div>
-        <div id="subjects" class="page"><h3>📊 Оцінки</h3><div id="sub-btns"></div><div id="sub-details" class="hidden"><button onclick="backToSubs()" style="background:var(--border)">⬅️ Назад</button><div id="det-card"></div></div></div>
-        <div id="semester" class="page"><h3>🏆 Табель</h3><div class="card" style="padding:20px"><p>Успішність:</p><div class="progress-bar"><div id="p-fill" class="progress-fill"></div></div></div><div id="sem-list"></div></div>
+        <div id="subjects" class="page"><h3>📊 Історія оцінок</h3><div id="sub-btns"></div><div id="sub-details" class="hidden"><button onclick="backToSubs()" style="background:var(--border)">⬅️ Назад</button><div id="det-card"></div></div></div>
+        <div id="semester" class="page"><h3>🏆 Семестровий табель</h3><div class="card" style="padding:20px"><p>Успішність:</p><div class="progress-bar"><div id="p-fill" class="progress-fill"></div></div></div><div id="sem-list"></div></div>
         <div id="settings" class="page">
-            <h3>⚙️ Налаштування</h3>
+            <h3>⚙️ Налаштування інтерфейсу</h3>
             <div class="card" style="padding:10px 25px">
                 <div class="setting-item">
                     <span>Тема</span>
-                    <select id="theme-select" style="width:140px; margin:0;" onchange="updateSettings()">
+                    <select id="theme-select" style="width:160px; margin:0;" onchange="updateSettings()">
                         <option value="dark">Dark Default</option>
                         <option value="light">Light Mode</option>
                         <option value="space">Deep Space</option>
@@ -109,8 +116,8 @@
                         <option value="lavender">Lavender</option>
                     </select>
                 </div>
-                <div class="setting-item"><span>Анімація</span><label class="switch"><input type="checkbox" id="anim-toggle" onchange="updateSettings()"><span class="slider"></span></label></div>
-                <div class="setting-item"><span>Приватність</span><label class="switch"><input type="checkbox" id="blur-toggle" onchange="updateSettings()"><span class="slider"></span></label></div>
+                <div class="setting-item"><span>Анімації</span><label class="switch"><input type="checkbox" id="anim-toggle" onchange="updateSettings()"><span class="slider"></span></label></div>
+                <div class="setting-item"><span>Приватний режим</span><label class="switch"><input type="checkbox" id="blur-toggle" onchange="updateSettings()"><span class="slider"></span></label></div>
             </div>
         </div>
     </div>
@@ -126,16 +133,18 @@
     const scheduleData = { "Пн": ["📐 Математика", "🖋️ Укр. мова", "🇬🇧 Англійська"], "Вт": ["💻 Інформатика", "📐 Математика", "🎨 Малювання"], "Ср": ["🖋️ Укр. мова", "🇬🇧 Англійська", "💻 Інформатика"], "Чт": ["🎨 Малювання", "📐 Математика", "🇬🇧 Англійська"], "Пт": ["🖋️ Укр. мова", "💻 Інформатика", "🎨 Малювання"] };
     let curU = "";
 
+    // Оновлення та збереження налаштувань
     function updateSettings() {
         const theme = document.getElementById('theme-select').value;
         const anim = document.getElementById('anim-toggle').checked;
         const blur = document.getElementById('blur-toggle').checked;
 
+        // Зберігаємо в пам'ять браузера (localStorage)
         localStorage.setItem('diary-theme', theme);
         localStorage.setItem('diary-anim', anim);
         localStorage.setItem('diary-blur', blur);
 
-        // --- ВИПРАВЛЕНО: ПОВНЕ ОЧИЩЕННЯ КЛАСІВ ПЕРЕД ЗМІНОЮ ---
+        // Очищаємо всі старі класи тем і накладаємо нову
         document.body.className = ''; 
         if(theme !== 'dark') document.body.classList.add(theme + '-theme');
         
@@ -143,13 +152,16 @@
         document.getElementById('main-content').classList.toggle('blur-active', blur);
     }
 
+    // Завантаження при відкритті сайту
     function loadSettings() {
         const theme = localStorage.getItem('diary-theme') || 'dark';
-        const anim = localStorage.getItem('diary-anim') === 'true';
-        const blur = localStorage.getItem('diary-blur') === 'true';
+        const anim = (localStorage.getItem('diary-anim') === 'true');
+        const blur = (localStorage.getItem('diary-blur') === 'true');
+
         document.getElementById('theme-select').value = theme;
         document.getElementById('anim-toggle').checked = anim;
         document.getElementById('blur-toggle').checked = blur;
+
         updateSettings();
     }
 
@@ -168,20 +180,19 @@
         const sE = document.getElementById('t-sub').value;
         const v = document.getElementById('t-grade').value;
         if(!st || !v) return;
-        if(!scheduleData[d].includes(sE)) return alert("Немає в розкладі!");
         db.ref(`schedule/${st}/${d}/${cleanSub(sE)}`).once('value', snap => {
             let c = snap.val();
             db.ref(`schedule/${st}/${d}/${cleanSub(sE)}`).set(c ? c + ", " + v : v);
         });
         db.ref(`history/${st}`).push({ subject: sE, grade: v, date: new Date().toLocaleDateString() });
-        alert("Додано!");
+        alert("Оцінку додано!");
     }
     function saveSem() {
         const st = document.getElementById('t-student').value.trim();
         const sE = document.getElementById('ts-sub').value;
         const v = document.getElementById('ts-grade').value;
         db.ref(`semesters/${st}/${cleanSub(sE)}`).set(v);
-        alert("Виставлено!");
+        alert("Семестрову виставлено!");
     }
     function globalClearDiary() { if(confirm("Скинути розклад ВСІМ?")) db.ref('schedule').remove(); }
     function globalClearAll() { if(confirm("Скинути ВСЕ?")) db.ref('/').remove(); }
@@ -244,7 +255,8 @@
     function nav(id) { document.querySelectorAll('.page').forEach(p => p.classList.add('hidden')); document.getElementById(id).classList.remove('hidden'); closeMenu(); }
     function backToSubs() { document.getElementById('sub-btns').classList.remove('hidden'); document.getElementById('sub-details').classList.add('hidden'); }
     
-    loadSettings();
+    // ПРИ СТАРТІ САЙТУ: завантажити збережену тему
+    window.onload = loadSettings;
 </script>
 </body>
 </html>
